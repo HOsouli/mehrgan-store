@@ -34,7 +34,7 @@ class Discount(models.Model):
     brands = models.ManyToManyField(Brand, blank=True, related_name="discounts", verbose_name="برندها")
     eligible_users = models.ManyToManyField(CustomUser, blank=True, related_name="discounts", verbose_name="کاربران مجاز")
     minimum_order_amount = models.DecimalField(
-        max_digits=12, decimal_places=0, blank=True, null=True, verbose_name="حداقل مبلغ کل سبد",
+        max_digits=12, decimal_places=0, blank=True, null=True, verbose_name="حداقل مبلغ کل سبد (تومان)",
         help_text="مبلغ را به تومان وارد کنید. مثال: 100000",
     )
     total_usage_limit = models.PositiveIntegerField(blank=True, null=True, verbose_name="سقف استفاده کل")

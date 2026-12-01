@@ -63,6 +63,7 @@ class Product(models.Model):
     description = models.TextField(blank=True, verbose_name="توضیحات")
     price = models.DecimalField(max_digits=12, decimal_places=0, verbose_name="قیمت (تومان)")
     stock = models.PositiveIntegerField(default=0, verbose_name="موجودی")
+    is_active = models.BooleanField(default=False, verbose_name="فعال")
     category = models.ForeignKey(Category, on_delete=models.PROTECT, related_name="products", verbose_name="دسته‌بندی")
     brand = models.ForeignKey(Brand, on_delete=models.PROTECT, related_name="products", verbose_name="برند")
     cars = models.ManyToManyField(Car, related_name="products", blank=True, verbose_name="خودروهای سازگار")

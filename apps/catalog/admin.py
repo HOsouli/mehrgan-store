@@ -29,15 +29,15 @@ class ProductImageInline(admin.TabularInline):
 
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-    list_display = ("name", "brand", "category", "formatted_price", "stock", "created_at", "updated_at")
+    list_display = ("name", "brand", "category", "formatted_price", "stock", "is_active", "created_at", "updated_at")
     search_fields = ("name", "slug", "brand__name", "category__name")
-    list_filter = ("brand", "category")
+    list_filter = ("is_active", "brand", "category")
     ordering = ("-created_at",)
     readonly_fields = ("slug",)
     filter_horizontal = ("cars",)
     inlines = (ProductImageInline,)
 
-    @admin.display(description="قیمت (ریال)")
+    @admin.display(description="قیمت (تومان)")
     def formatted_price(self, obj):
         return f"{obj.price:,}"
 

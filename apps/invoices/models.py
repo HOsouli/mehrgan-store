@@ -21,10 +21,10 @@ class Invoice(models.Model):
         editable=False,
         verbose_name="شماره فاکتور"
     )
-    subtotal = models.DecimalField(max_digits=12, decimal_places=0, verbose_name="مبلغ کالاها")
-    discount_amount = models.DecimalField(max_digits=12, decimal_places=0, default=0, verbose_name="مبلغ تخفیف")
-    shipping_amount = models.DecimalField(max_digits=12, decimal_places=0, default=0, verbose_name="هزینه ارسال")
-    total_amount = models.DecimalField( max_digits=12, decimal_places=0, verbose_name="مبلغ نهایی")
+    subtotal = models.DecimalField(max_digits=12, decimal_places=0, verbose_name="مبلغ کالاها (تومان)")
+    discount_amount = models.DecimalField(max_digits=12, decimal_places=0, default=0, verbose_name="مبلغ تخفیف (تومان)")
+    shipping_amount = models.DecimalField(max_digits=12, decimal_places=0, default=0, verbose_name="هزینه ارسال (تومان)")
+    total_amount = models.DecimalField( max_digits=12, decimal_places=0, verbose_name="مبلغ نهایی (تومان)")
     status = models.CharField(max_length=20, choices=InvoiceStatus.choices, verbose_name="وضعیت فاکتور")
     issued_at = models.DateTimeField(verbose_name="زمان صدور")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="تاریخ ایجاد")
@@ -64,9 +64,9 @@ class InvoiceItem(models.Model):
     product = models.ForeignKey(Product, on_delete=models.PROTECT, verbose_name="محصول")
     product_name = models.CharField(max_length=100, verbose_name="نام محصول")
     quantity = models.PositiveIntegerField(validators=[MinValueValidator(1)], verbose_name="تعداد")
-    unit_price = models.DecimalField(max_digits=12, decimal_places=0, verbose_name="قیمت واحد")
-    discount_amount = models.DecimalField(max_digits=12, decimal_places=0, default=0, verbose_name="مبلغ تخفیف")
-    total_price = models.DecimalField(max_digits=12, decimal_places=0, verbose_name="مبلغ نهایی")
+    unit_price = models.DecimalField(max_digits=12, decimal_places=0, verbose_name="قیمت واحد (تومان)")
+    discount_amount = models.DecimalField(max_digits=12, decimal_places=0, default=0, verbose_name="مبلغ تخفیف (تومان)")
+    total_price = models.DecimalField(max_digits=12, decimal_places=0, verbose_name="مبلغ نهایی (تومان)")
 
     def clean(self):
         super().clean()

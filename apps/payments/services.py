@@ -497,8 +497,8 @@ class ZibalService:
                 defaults={
                     "subtotal": order.subtotal,
                     "discount_amount": order.discount_amount,
-                    "shipping_amount": 0,
-                    "total_amount": order.subtotal - order.discount_amount,
+                    "shipping_amount": order.shipping_amount,
+                    "total_amount": order.total_amount,
                     "status": Invoice.InvoiceStatus.ISSUED,
                     "issued_at": timezone.now(),
                 },

@@ -24,7 +24,7 @@ class Shipment(models.Model):
     method = models.CharField(max_length=20, choices=ShipmentMethod.choices, verbose_name="روش ارسال")
     carrier = models.CharField(max_length=100, blank=True, verbose_name="شرکت/سرویس حمل")
     tracking_code = models.CharField(max_length=100, blank=True, verbose_name="کد رهگیری")
-    shipping_cost = models.DecimalField(max_digits=12, decimal_places=0, verbose_name="هزینه ارسال")
+    shipping_cost = models.DecimalField(max_digits=12, decimal_places=0, verbose_name="هزینه ارسال (تومان)")
     status = models.CharField(max_length=20, choices=ShipmentStatus.choices, default=ShipmentStatus.PENDING, verbose_name="وضعیت ارسال")
     shipped_at = models.DateTimeField(null=True, blank=True, verbose_name="زمان ارسال")
     delivered_at = models.DateTimeField(null=True, blank=True, verbose_name="زمان تحویل")
