@@ -1,12 +1,20 @@
 from rest_framework.generics import RetrieveAPIView, ListAPIView
-from .models import Product
-from .serializers import ProductDetailSerializer, ProductListSerializer
+from .models import Car, Product
+from .serializers import CarSerializer, ProductDetailSerializer, ProductListSerializer
 from rest_framework.permissions import AllowAny
 from rest_framework.pagination import PageNumberPagination
 
 
 class ProductPagination(PageNumberPagination):
     page_size = 20
+
+
+class CarListView(ListAPIView):
+    permission_classes = [AllowAny]
+    queryset = Car.objects.all().order_by("name")
+    serializer_class = CarSerializer
+    pagination_class = None
+
 
 class ProductListView(ListAPIView):
     permission_classes = [AllowAny]
