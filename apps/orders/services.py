@@ -104,13 +104,13 @@ class OrderService:
             Product.objects
             .select_related("category", "brand")
             .select_for_update(of=("self",))
-            .filter(id__in=merged_items.keys())
+            .filter(id__in=merged_items.keys(), is_active=True)
             .order_by("id")
         )
         products_map = {str(p.id): p for p in products}
         if len(products_map) != len(merged_items):
             raise ValidationError("یک یا چند محصول یافت نشد.")
-        subtotal = Decimal("0")
+        subtotal = Decimal(0)
         line_items = []
         for pid, quantity in merged_items.items():
             product = products_map[pid]
@@ -124,12 +124,12 @@ class OrderService:
                 "quantity": quantity,
                 "unit_price": unit_price,
                 "item_total": item_total,
-                "discount_amount": Decimal("0"),
+                "discount_amount": Decimal(0),
                 "total_price": item_total,
             })
         discount_code = validated_data.get("discount_code", "").strip().upper()
         discount = None
-        discount_amount = Decimal("0")
+        discount_amount = Decimal(0)
         now = timezone.now()
         if discount_code:
             try:

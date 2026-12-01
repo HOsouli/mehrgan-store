@@ -34,6 +34,8 @@ class CartService:
         user_cart = CartService.get_or_create_cart(user=user)
         for guest_item in guest_cart.items.select_related("product"):
             product = Product.objects.select_for_update().get(pk=guest_item.product_id)
+            if not product.is_active:
+                raise ValidationError({"product": f"محصول «{product.name}» غیرفعال شده است."})
             user_item = CartItem.objects.select_for_update().filter(cart=user_cart, product=product).first()
             new_quantity = (guest_item.quantity if user_item is None else user_item.quantity + guest_item.quantity)
             if new_quantity > product.stock:
@@ -50,6 +52,8 @@ class CartService:
     @transaction.atomic
     def add_item(user=None, guest_token=None, product=None, quantity=1):
         cart = CartService.get_or_create_cart(user=user, guest_token=guest_token)
+        if not product.is_active:
+            raise ValidationError({"product": "این محصول در حال حاضر غیرفعال است."})
         item = CartItem.objects.select_for_update().filter(cart=cart, product=product).first()
         new_quantity = quantity if item is None else item.quantity + quantity
         if new_quantity > product.stock:
@@ -71,6 +75,8 @@ class CartService:
         item = CartItem.objects.select_for_update().filter(cart=cart, id=item_id).first()
         if item is None:
             raise NotFound("آیتم مورد نظر در سبد خرید پیدا نشد.")
+        if not item.product.is_active:
+            raise ValidationError({"product": "این محصول در حال حاضر غیرفعال است."})
         if quantity > item.product.stock:
             raise ValidationError({"quantity": "تعداد درخواستی بیشتر از موجودی محصول است."})
         item.quantity = quantity

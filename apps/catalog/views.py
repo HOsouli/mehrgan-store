@@ -10,14 +10,14 @@ class ProductPagination(PageNumberPagination):
 
 class ProductListView(ListAPIView):
     permission_classes = [AllowAny]
-    queryset = Product.objects.select_related("category", "brand").prefetch_related("cars", "images").order_by("-created_at")
+    queryset = Product.objects.filter(is_active=True).select_related("category", "brand").prefetch_related("cars", "images").order_by("-created_at")
     serializer_class = ProductListSerializer
     pagination_class = ProductPagination
 
 
 class ProductDetailView(RetrieveAPIView):
     permission_classes = [AllowAny]
-    queryset = Product.objects.select_related("category", "brand").prefetch_related("cars", "images")
+    queryset = Product.objects.filter(is_active=True).select_related("category", "brand").prefetch_related("cars", "images")
     serializer_class = ProductDetailSerializer
     lookup_field = "slug"
 

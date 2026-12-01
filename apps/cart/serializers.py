@@ -4,7 +4,7 @@ from .models import Cart, CartItem
 
 
 class AddToCartSerializer(serializers.Serializer):
-    product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.all())
+    product = serializers.PrimaryKeyRelatedField(queryset=Product.objects.filter(is_active=True))
     quantity = serializers.IntegerField(min_value=1)
 
 
@@ -38,7 +38,7 @@ class CartItemSerializer(serializers.ModelSerializer):
 
 
 class CartSerializer(serializers.ModelSerializer):
-    items = CartItemSerializer(many=True, read_only=True)
+    items = serializers.SerializerMethodField()
     subtotal = serializers.SerializerMethodField()
     item_count = serializers.SerializerMethodField()
 
@@ -47,11 +47,15 @@ class CartSerializer(serializers.ModelSerializer):
         fields = ["id", "items", "item_count", "subtotal", "created_at", "updated_at"]
         read_only_fields = ["id", "items", "item_count", "subtotal", "created_at", "updated_at"]
 
+    def get_items(self, obj):
+        active_items = obj.items.filter(product__is_active=True)
+        return CartItemSerializer(active_items, many=True, context=self.context).data
+
     def get_item_count(self, obj):
-        return sum(item.quantity for item in obj.items.all())
+        return sum(item.quantity for item in obj.items.filter(product__is_active=True))
 
     def get_subtotal(self, obj):
-        return sum(item.product.price * item.quantity for item in obj.items.all())
+        return sum(item.product.price * item.quantity for item in obj.items.filter(product__is_active=True))
 
 
 
